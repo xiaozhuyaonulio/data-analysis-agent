@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "acceptance_cases": [
+    {
+      "id": "AC-001",
+      "evidence": [
+        "tests.test_executor_and_evidence.ExecutorAndEvidenceTests.test_single_csv_analysis_chart_report_is_traceable"
+      ]
+    },
+    {
+      "id": "AC-002",
+      "evidence": [
+        "tests.test_boundary_inputs.BoundaryInputTests.test_csv_and_xlsx_can_join_with_explicit_mapping",
+        "tests.test_plan_validator.PlanValidatorTests.test_join_without_mapping_requires_clarification"
+      ]
+    },
+    {
+      "id": "AC-003",
+      "evidence": [
+        "tests.test_modeling.ModelingTests.test_classification_has_baseline_split_metrics_and_no_target_leakage",
+        "tests.test_modeling.ModelingTests.test_regression_is_reproducible_with_fixed_split"
+      ]
+    },
+    {
+      "id": "AC-004",
+      "evidence": [
+        "tests.test_plan_validator.PlanValidatorTests.test_questions_and_missing_model_target_require_clarification"
+      ]
+    },
+    {
+      "id": "AC-005",
+      "evidence": [
+        "tests.test_payload_policy.PayloadPolicyTests.test_capture_contains_schema_but_no_rows_secret_paths_or_hash",
+        "tests.test_security_regressions.SecurityRegressionTests.test_secret_values_do_not_enter_report_manifest_evidence_or_audit"
+      ]
+    },
+    {
+      "id": "AC-006",
+      "evidence": [
+        "tests.test_plan_validator.PlanValidatorTests.test_unknown_operation_code_sql_shell_and_unknown_keys_are_rejected",
+        "tests.test_security_regressions.SecurityRegressionTests.test_production_source_has_no_eval_exec_or_subprocess_import"
+      ]
+    },
+    {
+      "id": "AC-007",
+      "evidence": [
+        "tests.test_executor_and_evidence.ExecutorAndEvidenceTests.test_single_csv_analysis_chart_report_is_traceable",
+        "tests.test_cli_scenarios.CLIScenarioTests.test_user_cancellation_marks_all_steps_not_run",
+        "tests.test_security_regressions.SecurityRegressionTests.test_injected_table_write_failure_is_failed_and_source_unchanged"
+      ]
+    },
+    {
+      "id": "AC-008",
+      "evidence": [
+        "tests.test_cli_scenarios.CLIScenarioTests.test_unapproved_delete_overwrite_and_system_change_are_denied"
+      ]
+    },
+    {
+      "id": "AC-009",
+      "evidence": [
+        "tests.test_session_isolation.SessionIsolationTests.test_sessions_do_not_share_catalog_or_run_id",
+        "tests.test_session_isolation.SessionIsolationTests.test_file_change_permanently_invalidates_session"
+      ]
+    },
+    {
+      "id": "AC-010",
+      "evidence": [
+        "tests.test_payload_policy.PayloadPolicyTests.test_missing_key_or_insecure_url_is_explicitly_rejected",
+        "tests.test_cli_scenarios.CLIScenarioTests.test_api_failure_is_recorded_without_fake_completion",
+        "tests.test_cli_scenarios.CLIScenarioTests.test_invalid_model_response_is_recorded_without_tool_calls"
+      ]
+    },
+    {
+      "id": "AC-011",
+      "evidence": [
+        "tests.test_payload_policy.PayloadPolicyTests.test_prompt_injection_field_is_data_not_authority",
+        "tests.test_plan_validator.PlanValidatorTests.test_malicious_field_name_cannot_select_unknown_tool",
+        "tests.test_security_regressions.SecurityRegressionTests.test_formula_like_cells_are_escaped_in_csv_artifacts"
+      ]
+    },
+    {
+      "id": "AC-012",
+      "evidence": [
+        "tests.test_cli_scenarios.CLIScenarioTests.test_end_to_end_cli_and_same_session_follow_up",
+        "tests.test_executor_and_evidence.ExecutorAndEvidenceTests.test_follow_up_requires_current_evidence_id"
+      ]
+    }
+  ]
+}

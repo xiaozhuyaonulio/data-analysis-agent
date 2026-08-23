@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>本地数据分析台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳到操作区</a>
+  <header class="site-header">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true">析</div>
+      <div>
+        <p class="eyebrow">LOCAL · READ ONLY</p>
+        <h1>本地数据分析台</h1>
+        <p class="brand-note">提一个问题，先看清楚结论，需要时再展开依据。</p>
+      </div>
+    </div>
+    <div class="connection-block" aria-live="polite">
+      <span id="health-dot" class="status-dot is-pending" aria-hidden="true"></span>
+      <div>
+        <span id="health-label">正在检查配置</span>
+        <small id="health-detail">密钥不会显示在页面中</small>
+      </div>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace">
+    <section class="control-panel" aria-labelledby="input-title">
+      <div class="section-heading">
+        <p class="section-index">开始分析</p>
+        <h2 id="input-title">告诉我数据和问题</h2>
+        <p>安全的只读分析会直接运行，不会先让你核查流程。</p>
+      </div>
+
+      <form id="plan-form" novalidate>
+        <label for="work-dir">数据所在目录</label>
+        <input id="work-dir" name="work_dir" type="text" autocomplete="off"
+               placeholder="D:\data\my-analysis" required>
+        <p class="field-help">结果会写入该目录下全新的 .data_analysis_agent_runs 文件夹。</p>
+
+        <label for="files">要分析的文件</label>
+        <textarea id="files" name="files" rows="2" required
+                  placeholder="sales.csv&#10;customers.xlsx"></textarea>
+        <p class="field-help">每行一个 CSV/XLSX 文件，文件须位于上面的目录内。</p>
+
+        <label for="background">背景说明 <span class="label-optional">可选</span></label>
+        <textarea id="background" name="background" rows="2"
+                  placeholder="例如：这是季度经营复盘，地区名称采用内部口径。"></textarea>
+
+        <label for="task">你想知道什么？</label>
+        <textarea id="task" name="task" rows="4"
+                  placeholder="例如：数据有几列？或者：按地区汇总销售额并绘制柱状图。"></textarea>
+        <p class="field-help">只想补充背景时可以暂不提问，系统会等你提出具体问题。</p>
+
+        <div class="button-row">
+          <button id="model-check-button" class="button button-secondary" type="button">
+            测试模型连接
+          </button>
+          <button id="plan-button" class="button button-primary" type="submit">
+            开始分析
+          </button>
+        </div>
+      </form>
+
+      <aside class="boundary-note">
+        <span aria-hidden="true">安全边界</span>
+        <p>原始文件保持只读。只有覆盖、删除、发送原始样本或修改系统等危险动作才会要求确认。</p>
+      </aside>
+    </section>
+
+    <section class="review-panel" aria-labelledby="review-title">
+      <div class="review-header">
+        <div>
+          <p class="section-index">回答</p>
+          <h2 id="review-title">分析结果</h2>
+        </div>
+        <span id="run-status" class="run-badge">等待提问</span>
+      </div>
+
+      <div id="notice" class="notice" role="status" aria-live="polite">
+        填好左侧内容并点击“开始分析”；结果会先用自然语言直接回答你的问题。
+      </div>
+
+      <section id="confirmation-block" class="confirmation-block" hidden aria-labelledby="danger-title">
+        <strong id="danger-title">这一步包含危险动作，需要你确认</strong>
+        <p>只有在计划涉及覆盖、删除、发送原始样本或修改系统时，这里才会出现。</p>
+        <label class="check-row" for="confirm-plan">
+          <input id="confirm-plan" type="checkbox">
+          <span>我已查看下方计划，并同意执行标出的危险动作。</span>
+        </label>
+        <button id="execute-button" class="button button-execute" type="button" disabled>
+          确认并继续
+        </button>
+      </section>
+
+      <section id="result-section" class="result-section result-primary" hidden>
+        <div class="answer-heading">
+          <div>
+            <p class="result-kicker">先看结论</p>
+            <h3>对你问题的直接回答</h3>
+          </div>
+          <span id="run-id" class="run-id"></span>
+        </div>
+        <div id="direct-answer" class="direct-answer" aria-live="polite"></div>
+        <p id="run-meta" class="run-meta"></p>
+        <p id="run-dir" class="run-path" hidden></p>
+
+        <section id="visual-section" class="result-subsection" hidden>
+          <div class="result-title">
+            <h4>可视化</h4>
+            <span>仅在问题明确要求时生成</span>
+          </div>
+          <div id="chart-list" class="chart-list"></div>
+        </section>
+      </section>
+
+      <details id="analysis-details" class="analysis-details" hidden>
+        <summary>查看数据清单、计划和计算依据</summary>
+        <div class="analysis-details-body">
+          <section id="catalog-section" class="detail-section" hidden>
+            <div class="result-title">
+              <h3>数据清单</h3>
+              <span id="catalog-count"></span>
+            </div>
+            <div id="catalog-list" class="catalog-list"></div>
+          </section>
+
+          <section id="plan-section" class="detail-section" hidden>
+            <div class="result-title">
+              <h3>已验证计划</h3>
+              <span>结构化计划 · 严格校验</span>
+            </div>
+            <div id="questions" class="questions" hidden></div>
+            <div id="plan-summary" class="plan-summary"></div>
+            <div id="step-list" class="step-list"></div>
+            <details class="raw-details">
+              <summary>查看完整计划 JSON</summary>
+              <pre id="plan-json" tabindex="0"></pre>
+            </details>
+          </section>
+
+          <section id="evidence-section" class="detail-section" hidden>
+            <div class="result-title">
+              <h3>计算依据</h3>
+              <span id="evidence-summary">EvidenceRef</span>
+            </div>
+            <div id="evidence-list" class="evidence-list"></div>
+          </section>
+
+          <details class="report-details">
+            <summary>查看完整 Markdown 报告 <span class="summary-optional">可选</span></summary>
+            <pre id="report-text" tabindex="0"></pre>
+          </details>
+        </div>
+      </details>
+
+      <section id="follow-up-section" class="follow-up-section" hidden>
+        <div class="result-title">
+          <h3>继续追问这次结果</h3>
+          <span>只使用本次计算依据</span>
+        </div>
+        <form id="follow-up-form">
+          <label for="follow-up">问题</label>
+          <textarea id="follow-up" rows="3" required
+                    placeholder="例如：这份结果最值得注意的是什么？"></textarea>
+          <button id="follow-up-button" class="button button-secondary" type="submit">
+            获取解释
+          </button>
+        </form>
+        <div id="follow-up-answer" class="answer-box" hidden></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <span>LOCAL DATA ANALYSIS</span>
+    <span>网页会话会在本地服务关闭后清空</span>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

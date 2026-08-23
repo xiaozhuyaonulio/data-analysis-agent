@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-analysis-agent"
+version = "0.1.0"
+description = "本地、只读、证据可追溯的 CSV/Excel 数据分析 Agent"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.10,<4",
+    "numpy>=2.2,<3",
+    "openai>=2.44,<3",
+    "openpyxl>=3.1,<4",
+    "pandas>=2.3,<3",
+    "python-dotenv>=1.2,<2",
+    "scikit-learn>=1.7,<2",
+]
+
+[project.scripts]
+data-analysis-agent = "data_analysis_agent.cli:main"
+data-analysis-agent-web = "data_analysis_agent.web_app:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+data_analysis_agent = ["web_static/*.html", "web_static/*.css", "web_static/*.js"]
